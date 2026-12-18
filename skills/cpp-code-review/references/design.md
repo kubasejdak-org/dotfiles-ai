@@ -26,5 +26,5 @@
 
 - Design interfaces to be **thread-safe by default**, or document thread-safety requirements explicitly
 - Use `std::atomic<T>` for simple shared state; prefer lock-free programming only when contention is proven
-- Use OSAL synchronization primitives: `osal::Mutex`, `osal::Semaphore`, `osal::ScopedLock`
+- Use OSAL synchronization primitives: `osal::Mutex`, `osal::Semaphore`, `osal::ScopedMutex`
 - Eliminate data races through proper synchronization or immutability; never rely on data race "working in practice"
