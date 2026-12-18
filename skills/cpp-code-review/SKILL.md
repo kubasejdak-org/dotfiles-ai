@@ -1,14 +1,14 @@
 ---
-name: code-review
+name: dev:cpp-code-review
 description: >
-    Perform a code review imitating the owner's personal review style. Use for reviewing C++ files, diffs, or PRs.
-    Trigger on: "review", "code review", "review this", "check this code", "review PR".
+    Perform a structured code review of C and C++ code. Use for reviewing C/C++ files, diffs, or PRs. Trigger on:
+    "review", "code review", "review this", "check this code", "review PR".
 ---
 
-# Code Review Skill
+# C/C++ Code Review Skill
 
-Performs a structured code review using the owner's personal style rules. Reviews changed files by default (git diff),
-or specific files/directories when provided.
+Performs a structured C/C++ code review using the team's style rules. Reviews changed files by default (git diff), or
+specific files/directories when provided.
 
 ## Argument Parsing
 
@@ -38,12 +38,14 @@ Examples:
 - Otherwise: run `git diff --name-only HEAD` (or `git diff --cached --name-only` if staged) to get changed files
 - If no changed files found, ask the user which files to review
 
-## Step 2: Detect Language
+## Step 2: Filter Files
 
-Determine language from file extensions:
+Keep only C/C++ files: `.c`, `.cc`, `.cpp`, `.cxx`, `.h`, `.hh`, `.hpp`, `.hxx`. Skip any other files and note this to
+the user.
 
-- `.cpp`, `.c`, `.cc`, `.cxx`, `.hpp`, `.h`, `.hxx` → C/C++
-- Other languages not yet supported. Note this to the user and skip those files
+Classify each kept file as **C** (`.c`, or a `.h` with no C++ constructs) or **C++** (everything else). For **C** files,
+apply only rules that make sense in C and skip C++-only rules (RAII/classes, `std::` types, namespaces, templates and
+concepts, references, C++ casts, `auto` and other modern C++ idioms, exceptions).
 
 ## Step 3: Load Reference Files
 
@@ -56,25 +58,19 @@ If the argument is a **group**, expand it to its constituent aspects:
 | `craft`  | idioms, design             |
 | `intent` | objectives, tests          |
 
-Then load files for each aspect using the table below.
+Then load `references/<aspect>.md` for each aspect.
 
-**Aspect guide** — which aspect a rule belongs to and which file it loads:
+**Aspect guide** — which aspect a rule belongs to:
 
-| Aspect       | Guiding question                                      | Common file     | Language file          |
-| ------------ | ----------------------------------------------------- | --------------- | ---------------------- |
-| `formatting` | How does the code look? (formatting, spacing, braces) | —               | `{lang}/formatting.md` |
-| `naming`     | What are identifiers called?                          | —               | `{lang}/naming.md`     |
-| `layout`     | Where does code live? (files, classes, namespaces)    | —               | `{lang}/layout.md`     |
-| `idioms`     | Which construct or syntax is used on this line?       | —               | `{lang}/idioms.md`     |
-| `design`     | How is this class or module structured?               | —               | `{lang}/design.md`     |
-| `objectives` | Does this change do what it claims?                   | `objectives.md` | —                      |
-| `tests`      | Is the change adequately tested?                      | `tests.md`      | —                      |
-
-`{lang}` maps to:
-
-| Language | Directory |
-| -------- | --------- |
-| C / C++  | `cpp`     |
+| Aspect       | Guiding question                                      |
+| ------------ | ----------------------------------------------------- |
+| `formatting` | How does the code look? (formatting, spacing, braces) |
+| `naming`     | What are identifiers called?                          |
+| `layout`     | Where does code live? (files, classes, namespaces)    |
+| `idioms`     | Which construct or syntax is used on this line?       |
+| `design`     | How is this class or module structured?               |
+| `objectives` | Does this change do what it claims?                   |
+| `tests`      | Is the change adequately tested?                      |
 
 ## Step 4: Perform the Review
 
@@ -141,10 +137,10 @@ End with a one-line summary: `N critical, N high, N low findings.` or `No findin
 
 ## Reference Files
 
-- `references/common/objectives.md` — scope, description match, API completeness
-- `references/common/tests.md` — test coverage expectations
-- `references/cpp/formatting.md` — formatting and style (from clang-format config)
-- `references/cpp/naming.md` — naming conventions (from clang-tidy config)
-- `references/cpp/idioms.md` — preferred C++ idioms, constructs, and modern feature usage
-- `references/cpp/layout.md` — directory, file and class structure rules
-- `references/cpp/design.md` — high-level design: RAII, exception safety, API design, error handling, concurrency
+- `references/objectives.md` — scope, description match, API completeness
+- `references/tests.md` — test coverage expectations
+- `references/formatting.md` — formatting and style (from clang-format config)
+- `references/naming.md` — naming conventions (from clang-tidy config)
+- `references/idioms.md` — preferred C++ idioms, constructs, and modern feature usage
+- `references/layout.md` — directory, file and class structure rules
+- `references/design.md` — high-level design: RAII, exception safety, API design, error handling, concurrency
