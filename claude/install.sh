@@ -46,12 +46,6 @@ install_claude_config() {
         ln -sf "$entry" ~/.claude/agents/
     done
 
-    # Install commands
-    mkdir -p ~/.claude/commands
-    for entry in "${SCRIPT_DIR}/commands/"*; do
-        ln -sf "$entry" ~/.claude/commands/
-    done
-
     # Install skills
     mkdir -p ~/.claude/skills
     for entry in "${SCRIPT_DIR}/skills/"* "${SHARED_SKILLS_DIR}/"*; do
