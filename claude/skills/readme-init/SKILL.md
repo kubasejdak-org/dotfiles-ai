@@ -1,6 +1,6 @@
 ---
 name: readme-init
-description: >
+description:
     Generates a README.md for a library or project repository following an established organizational format. Supports
     any programming language — C++, Python, Rust, Go, TypeScript, and others. Use when asked to create, initialize, or
     write a README for a new library, tool, or component.

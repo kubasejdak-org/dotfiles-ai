@@ -1,7 +1,7 @@
 ---
 name: dev:cpp-code-review
-description: >
-    Perform a structured code review of C and C++ code. Use for reviewing C/C++ files, diffs, or PRs. Trigger on:
+description:
+    Perform a structured code review of C and C++ code. Use for reviewing C/C++ files, diffs, or PRs. Trigger on
     "review", "code review", "review this", "check this code", "review PR".
 ---
 
