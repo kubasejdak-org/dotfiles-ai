@@ -34,7 +34,10 @@ volumes separate. Preserve each file’s extension.
 - **Base** — `Title - Authors` or `Title - Authors - Edition`. Use single ASCII spaces and a plain hyphen between
   fields. Always use straight ASCII apostrophes (`'`) and straight ASCII double quotes (`"`) throughout.
 - **Title** — Use the main title without subtitle or marketing copy. Preserve capitalization, punctuation, accents, and
-  identifying details such as volume numbers and exam codes. Keep each name a single safe path component.
+  identifying details such as volume numbers and exam codes. Keep each name a single safe path component. A dash does
+  not by itself start a subtitle. Keep the text after it only when the title page or cover sets it as part of the main
+  title, in the same type size and style, and write that dash as a spaced en dash (`–`), never as `-`, which separates
+  fields. Text set apart in smaller or different type is still a subtitle, so omit it.
 - **Authors** — Use up to three main authors in printed order. Exclude contributors and “with” credits. Use
   `First Name Last Name`, separated by a comma and a space. Keep initials, particles, and compound surnames. Omit
   credentials, foreword writers, and “et al.”
