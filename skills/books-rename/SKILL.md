@@ -40,7 +40,9 @@ volumes separate. Preserve each file’s extension.
   fields. Text set apart in smaller or different type is still a subtitle, so omit it.
 - **Authors** — Use up to three main authors in printed order. Exclude contributors and “with” credits. Use
   `First Name Last Name`, separated by a comma and a space. Keep initials, particles, and compound surnames. Omit
-  credentials, foreword writers, and “et al.”
+  credentials, foreword writers, and “et al.” If the title page abbreviates part of a name (`Mohd.`) and the cover or
+  another page of the same book spells it out for that author, use the full form. Keep initials as printed, and never
+  expand a name from outside knowledge.
 - **Edition** — Include only later or special editions labeled on the cover, title page, or copyright page. Normalize to
   `2nd edition`, `3rd edition`, `revised edition`, or `anniversary edition`. Never infer an edition from a year.
 
