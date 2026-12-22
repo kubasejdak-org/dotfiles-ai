@@ -32,12 +32,18 @@ Use `<root>/<base>/<base>.<extension>`. Group formats of the same book and editi
 volumes separate. Preserve each file’s extension.
 
 - **Base** — `Title - Authors` or `Title - Authors - Edition`. Use single ASCII spaces and a plain hyphen between
-  fields.
+  fields. Always use straight ASCII apostrophes (`'`) and straight ASCII double quotes (`"`) throughout.
 - **Title** — Use the main title without subtitle or marketing copy. Preserve capitalization, punctuation, accents, and
-  identifying details such as volume numbers and exam codes. Keep each name a single safe path component.
-- **Authors** — Take the first three credited authors at most, in printed order. Use `First Name Last Name`, separated
-  by `, `. Keep initials, particles, and compound surnames. Omit credentials, foreword writers, and “et al.”
-- **Edition** — Omit first and unspecified editions. Normalize explicit later or special editions to forms like
+  identifying details such as volume numbers and exam codes. Keep each name a single safe path component. A dash does
+  not by itself start a subtitle. Keep the text after it only when the title page or cover sets it as part of the main
+  title, in the same type size and style, and write that dash as a spaced en dash (`–`), never as `-`, which separates
+  fields. Text set apart in smaller or different type is still a subtitle, so omit it.
+- **Authors** — Use up to three main authors in printed order. Exclude contributors and “with” credits. Use
+  `First Name Last Name`, separated by a comma and a space. Keep initials, particles, and compound surnames. Omit
+  credentials, foreword writers, and “et al.” If the title page abbreviates part of a name (`Mohd.`) and the cover or
+  another page of the same book spells it out for that author, use the full form. Keep initials as printed, and never
+  expand a name from outside knowledge.
+- **Edition** — Include only later or special editions labeled on the cover, title page, or copyright page. Normalize to
   `2nd edition`, `3rd edition`, `revised edition`, or `anniversary edition`. Never infer an edition from a year.
 
 ## Example
@@ -49,7 +55,7 @@ downloads/
 ├── cleancode.pdf
 ├── 9781617294693.epub
 ├── 9781617294693.pdf
-├── kernighan_c_2e.djvu
+├── thinkpython3.djvu
 └── GoF_DesignPatterns(1).mobi
 ```
 
@@ -64,8 +70,8 @@ downloads/
 │   └── Clean Code - Robert C. Martin.pdf
 ├── Design Patterns - Erich Gamma, Richard Helm, Ralph Johnson/
 │   └── Design Patterns - Erich Gamma, Richard Helm, Ralph Johnson.mobi
-└── The C Programming Language - Brian W. Kernighan, Dennis M. Ritchie - 2nd edition/
-    └── The C Programming Language - Brian W. Kernighan, Dennis M. Ritchie - 2nd edition.djvu
+└── Think Python - Allen B. Downey - 3rd edition/
+    └── Think Python - Allen B. Downey - 3rd edition.djvu
 ```
 
 ## Apply and check
@@ -76,7 +82,7 @@ downloads/
    keeping relative paths. Never reuse or overwrite an existing backup; add a numeric suffix instead. Record original
    paths and SHA-256 hashes in temporary files outside the root and backup, and verify each copy against them. Do not
    move anything if the backup is incomplete or does not match. Keep the backup afterwards and report its path.
-3. **Rename only, move** — Create only needed folders. Move without overwriting, deleting, or editing books. Keep
+3. **Rename only, move** — Create only needed folders. sMove without overwriting, deleting, or editing books. Keep
    destinations inside the root and never traverse symlinks. Verify each file at its planned path against its original
    hash. Stop and report any integrity failure.
 4. **Both modes** — Compare each folder and filename with the expected path. Run
@@ -86,13 +92,24 @@ downloads/
 
 ## Final report
 
-First delete any hash records and other temporary files you created. Then print, also after stopping early:
+Delete temporary files and hash records even after an early stop. Give totals for identified books (count editions and
+volumes separately) and all ebook files, then nonzero counts organized and corrected. In verify mode use “to organize”
+and “to correct”. If everything already matches, one line suffices, e.g. **Verified 18 books, 36 files.** All names are
+correct.
 
-- **Summary** — Book and file counts, and the backup path if one was made.
-- **Changed** — Every moved file as `old path → new path`. In verify mode, list proposed corrections instead.
-- **Skipped** — Each file left in place despite needing attention, with the reason, such as a conflict or uncertain
-  identity. Include brief evidence from the book where it helps.
-- **Failed** — Each failed operation or integrity check, and where the file is now.
-- **Unverified** — Files that could not be checked. Never count them as confirmed matches.
+Use only applicable Markdown tables in this order:
 
-List every file in these groups without truncating. Write “none” for an empty group.
+- **Downloads or grouping only** — Book | Formats. Show only the final base. In verify mode use “Proposed book”.
+- **Corrections** — Original | Corrected | Formats. Use “Proposed” when verifying. Prefer this table if an existing
+  title–author base needs editing. Bold only additions in the new name, deletions in the old, and replacements in both.
+  For spacing or punctuation, include the adjacent word.
+- **Exceptions** — File | Reason. List every skipped, conflicting, failed or unverified file by current relative path,
+  sorted by path. Report any operation or integrity failure.
+
+Group verified changes or confident proposals by book and edition, sorted by final base. Label differing originals by
+format within one cell. List affected formats in order (EPUB, PDF, MOBI, AZW3, DJVU, then others alphabetically). Omit
+unchanged files and routine checks. End with the backup path if created, flagging incomplete or unverified backups.
+
+| Original                   | Proposed                          | Formats   |
+| -------------------------- | --------------------------------- | --------- |
+| Clean Code - Robert Martin | Clean Code - Robert **C.** Martin | EPUB, PDF |
